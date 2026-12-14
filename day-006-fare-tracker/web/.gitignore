@@ -1,0 +1,6 @@
+# wrangler 本機快取（含 Cloudflare 帳號 email，絕不進版控）
+.wrangler/
+# 本機開發用的金鑰
+.dev.vars
+node_modules/
+.DS_Store

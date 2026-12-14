@@ -1,0 +1,12 @@
+# 機票最便宜排行（網頁版）— 一支 Cloudflare Worker 同時放網頁和轉接站
+# 部署：在「這個檔案所在的資料夾」跑 npx wrangler deploy（不要在 public/ 裡跑）
+name = "fare-deals"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[observability]
+enabled = false

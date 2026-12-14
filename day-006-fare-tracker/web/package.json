@@ -1,0 +1,15 @@
+{
+  "name": "fare-deals-web",
+  "version": "1.0.0",
+  "description": "貼上自己的 Travelpayouts 金鑰，查台灣出發某個月來回最便宜的目的地，做成發文圖卡",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

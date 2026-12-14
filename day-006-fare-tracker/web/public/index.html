@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>這個月出國哪裡最便宜？機票排行小工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>出國哪裡最便宜？</h1>
+      <p class="lead">選出發地和月份，列出來回最便宜的目的地，順便做成一張可以分享的圖卡。票價來自 Travelpayouts（Aviasales），要用你自己的免費金鑰。</p>
+    </header>
+
+    <section class="panel" id="key-panel">
+      <h2>1. 貼上你的 Travelpayouts 金鑰</h2>
+      <details id="how-key">
+        <summary>還沒有金鑰？三步驟拿到（免費）</summary>
+        <ol>
+          <li>到 <a href="https://www.travelpayouts.com/" target="_blank" rel="noopener noreferrer">travelpayouts.com</a> 註冊一個帳號。</li>
+          <li>登入後打開右上角的個人資料（Profile），找到「API token」。</li>
+          <li>把那串英文和數字複製，貼到下面。</li>
+        </ol>
+      </details>
+      <label class="field">
+        <span>API token</span>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="一串英文和數字">
+      </label>
+      <label class="check"><input id="remember" type="checkbox"> 記在這台電腦的瀏覽器（下次不用再貼）</label>
+      <p class="note">金鑰只存在你自己的瀏覽器。查詢時會經過本站的轉接站送到 Travelpayouts，轉接站不存也不記錄金鑰。<a href="#privacy">細節</a></p>
+    </section>
+
+    <section class="panel">
+      <h2>2. 選條件</h2>
+      <div class="grid">
+        <label class="field"><span>出發地</span>
+          <select id="origin">
+            <option value="TPE">台北（桃園）</option>
+            <option value="KHH">高雄</option>
+            <option value="RMQ">台中</option>
+          </select>
+        </label>
+        <label class="field"><span>出發月份</span><select id="month"></select></label>
+        <label class="field"><span>轉機</span>
+          <select id="maxStops">
+            <option value="0">只要直飛</option>
+            <option value="1" selected>最多轉 1 次</option>
+            <option value="2">最多轉 2 次</option>
+          </select>
+        </label>
+        <label class="field"><span>列幾個</span>
+          <select id="top">
+            <option value="5">5 個</option>
+            <option value="8">8 個</option>
+            <option value="10" selected>10 個</option>
+          </select>
+        </label>
+        <label class="field"><span>最少玩幾天</span><input id="minDays" type="number" min="1" max="30" value="2"></label>
+        <label class="field"><span>最多玩幾天</span><input id="maxDays" type="number" min="1" max="60" value="14"></label>
+      </div>
+      <div class="actions">
+        <button id="go" class="primary">查最便宜的地方</button>
+        <button id="demo" class="ghost">先用範例資料看看</button>
+      </div>
+      <p id="msg" class="msg" role="status"></p>
+    </section>
+
+    <section class="panel hidden" id="result">
+      <h2 id="result-title">結果</h2>
+      <ol id="list"></ol>
+      <p class="note" id="result-note"></p>
+      <h3>發文用圖卡</h3>
+      <canvas id="card" width="1080" height="1350" aria-label="排行圖卡"></canvas>
+      <div class="actions">
+        <button id="download" class="primary">下載圖卡（PNG）</button>
+      </div>
+    </section>
+
+    <section class="panel small" id="privacy">
+      <h2>關於資料和隱私</h2>
+      <ul>
+        <li>價格是 Aviasales 使用者最近 48 小時實際查到的票價，<b>不是即時報價</b>，訂票前請以航空公司或訂票網站為準。</li>
+        <li>你的金鑰：只放在你的瀏覽器裡；沒勾「記住」的話，關掉分頁就不見。查詢時金鑰放在連線標頭裡經過轉接站，轉接站只轉送、不保存、不記錄。</li>
+        <li>不放心的話，這個工具的程式碼是公開的，也可以照說明自己部署一份。</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
