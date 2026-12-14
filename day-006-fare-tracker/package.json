@@ -9,6 +9,7 @@
     "serve": "node serve.js",
     "setup": "node scripts/setup.js",
     "check": "node scripts/check-env.js",
-    "test": "node --test test/"
+    "deals": "node deals.js",
+    "test": "node --test test/*.test.js"
   }
 }

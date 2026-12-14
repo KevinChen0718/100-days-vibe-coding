@@ -6,3 +6,6 @@ data.json
 
 node_modules/
 .DS_Store
+
+# deals.js 產出的排行與圖卡
+out/

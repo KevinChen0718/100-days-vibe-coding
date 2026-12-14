@@ -1,0 +1,160 @@
+{
+ "_說明": "範例資料，價格是編的，只用來測排版與篩選邏輯。",
+ "success": true,
+ "data": [
+  {
+   "origin": "TPE",
+   "destination": "OSA",
+   "price": 5480,
+   "airline": "MM",
+   "departure_at": "2027-01-12T08:00:00+08:00",
+   "return_at": "2027-01-16T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "TYO",
+   "price": 6120,
+   "airline": "IT",
+   "departure_at": "2027-01-19T08:00:00+08:00",
+   "return_at": "2027-01-24T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "SEL",
+   "price": 5890,
+   "airline": "TW",
+   "departure_at": "2027-01-08T08:00:00+08:00",
+   "return_at": "2027-01-12T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "OKA",
+   "price": 4380,
+   "airline": "IT",
+   "departure_at": "2027-01-15T08:00:00+08:00",
+   "return_at": "2027-01-18T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "BKK",
+   "price": 6650,
+   "airline": "VZ",
+   "departure_at": "2027-01-20T08:00:00+08:00",
+   "return_at": "2027-01-26T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "HKG",
+   "price": 4120,
+   "airline": "CX",
+   "departure_at": "2027-01-09T08:00:00+08:00",
+   "return_at": "2027-01-11T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "MNL",
+   "price": 4990,
+   "airline": "5J",
+   "departure_at": "2027-01-14T08:00:00+08:00",
+   "return_at": "2027-01-18T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "FUK",
+   "price": 5250,
+   "airline": "IT",
+   "departure_at": "2027-01-22T08:00:00+08:00",
+   "return_at": "2027-01-26T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "PUS",
+   "price": 5630,
+   "airline": "BX",
+   "departure_at": "2027-01-17T08:00:00+08:00",
+   "return_at": "2027-01-21T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "DAD",
+   "price": 6890,
+   "airline": "VJ",
+   "departure_at": "2027-01-10T08:00:00+08:00",
+   "return_at": "2027-01-15T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "SIN",
+   "price": 7420,
+   "airline": "TR",
+   "departure_at": "2027-01-11T08:00:00+08:00",
+   "return_at": "2027-01-16T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "XXX",
+   "price": 3000,
+   "airline": "ZZ",
+   "departure_at": "2027-01-01T08:00:00+08:00",
+   "return_at": "2027-01-20T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "LAX",
+   "price": 9000,
+   "airline": "PR",
+   "departure_at": "2027-01-05T08:00:00+08:00",
+   "return_at": "2027-01-12T18:00:00+09:00",
+   "transfers": 2,
+   "return_transfers": 1,
+   "expires_at": "2099-01-01T00:00:00Z"
+  },
+  {
+   "origin": "TPE",
+   "destination": "TYO",
+   "price": 7000,
+   "airline": "JX",
+   "departure_at": "2027-01-05T08:00:00+08:00",
+   "return_at": "2027-01-09T18:00:00+09:00",
+   "transfers": 0,
+   "return_transfers": 0,
+   "expires_at": "2099-01-01T00:00:00Z"
+  }
+ ]
+}
