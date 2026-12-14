@@ -11,7 +11,7 @@
   <main>
     <header>
       <h1>出國哪裡最便宜？</h1>
-      <p class="lead">選出發地和月份，列出來回最便宜的目的地，順便做成一張可以分享的圖卡。票價來自 Travelpayouts（Aviasales），要用你自己的免費金鑰。</p>
+      <p class="lead">還沒決定去哪：列出某個月來回最便宜的目的地，順便做成分享圖卡。已經有想去的地方：把航線加進「我的航線」，看哪天出發最便宜、跟上次比漲還跌。票價來自 Travelpayouts（Aviasales），要用你自己的免費金鑰。</p>
     </header>
 
     <section class="panel" id="key-panel">
@@ -32,6 +32,12 @@
       <p class="note">金鑰只存在你自己的瀏覽器。查詢時會經過本站的轉接站送到 Travelpayouts，轉接站不存也不記錄金鑰。<a href="#privacy">細節</a></p>
     </section>
 
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="tab-rank" role="tab">找最便宜的地方</button>
+      <button class="tab" data-tab="tab-routes" role="tab">我的航線</button>
+    </nav>
+
+    <div id="tab-rank">
     <section class="panel">
       <h2>2. 選條件</h2>
       <div class="grid">
@@ -77,6 +83,35 @@
         <button id="download" class="primary">下載圖卡（PNG）</button>
       </div>
     </section>
+    </div>
+
+    <div id="tab-routes" class="hidden">
+    <section class="panel">
+      <h2>2. 加一條想去的航線</h2>
+      <div class="grid">
+        <label class="field"><span>出發地</span>
+          <select id="r-origin">
+            <option value="TPE">台北（桃園）</option>
+            <option value="KHH">高雄</option>
+            <option value="RMQ">台中</option>
+          </select>
+        </label>
+        <label class="field"><span>目的地</span><select id="r-dest"></select></label>
+        <label class="field"><span>出發月份</span><select id="r-month"></select></label>
+        <label class="field"><span>最少玩幾天</span><input id="r-minDays" type="number" min="1" max="30" value="3"></label>
+        <label class="field"><span>最多玩幾天</span><input id="r-maxDays" type="number" min="1" max="60" value="7"></label>
+        <label class="field"><span>目標價（可不填）</span><input id="r-target" type="number" min="0" step="100" placeholder="例如 8000"></label>
+      </div>
+      <label class="check"><input id="r-direct" type="checkbox"> 只要直飛</label>
+      <div class="actions">
+        <button id="r-add" class="primary">加入追蹤並查價</button>
+        <button id="r-refresh" class="ghost">全部重新查價</button>
+      </div>
+      <p id="r-msg" class="msg" role="status"></p>
+      <p class="note">每次打開這頁或按「重新查價」都會記下當時最便宜的價格，下次就看得到漲跌。紀錄只存在你的瀏覽器，換電腦或清掉瀏覽器資料就不見了。</p>
+    </section>
+    <div id="routes"></div>
+    </div>
 
     <section class="panel small" id="privacy">
       <h2>關於資料和隱私</h2>

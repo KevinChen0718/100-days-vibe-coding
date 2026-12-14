@@ -41,3 +41,29 @@ a { color: var(--forest); }
 #list .meta { grid-column: 2; font-size: 13px; color: var(--muted); }
 #list .price { grid-row: 1 / span 2; grid-column: 3; font-weight: 800; color: var(--terracotta-dark); font-variant-numeric: tabular-nums; }
 canvas { width: 100%; max-width: 432px; height: auto; border: 1px solid var(--border); border-radius: 12px; display: block; }
+
+/* 分頁 */
+.tabs { display: flex; gap: 8px; margin: 18px 0 0; }
+.tab { flex: 1; background: transparent; color: var(--forest); border: 1px solid var(--forest); }
+.tab.on { background: var(--forest); color: #fff; }
+
+/* 我的航線 */
+.route { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+.route-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.route-head h3 { margin: 0; font-size: 17px; }
+.route-sub { font-size: 13px; color: var(--muted); }
+.route-best { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 10px 0 4px; }
+.route-best .price { font-size: 30px; font-weight: 800; color: var(--terracotta-dark); font-variant-numeric: tabular-nums; }
+.badge { font-size: 13px; padding: 2px 8px; border-radius: 999px; background: var(--terracotta-soft); color: var(--terracotta-dark); }
+.badge.down { background: #E3EFE9; color: var(--forest); }
+.badge.hit { background: var(--forest); color: #fff; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+.cal .dow { font-size: 12px; color: var(--muted); text-align: center; }
+.cal .d { border: 1px solid var(--border); border-radius: 8px; padding: 4px 2px; text-align: center; font-size: 11px; color: var(--muted); min-height: 44px; }
+.cal .d b { display: block; font-size: 12px; color: var(--ink); font-weight: 600; }
+.cal .d.has { background: #fff; color: var(--ink); }
+.cal .d.low { background: var(--terracotta-soft); border-color: var(--terracotta); }
+.cal .d.best { background: var(--forest); border-color: var(--forest); color: #fff; }
+.cal .d.best b { color: #fff; }
+.route .actions { margin-top: 10px; }
+.route button { padding: 6px 12px; font-size: 14px; }

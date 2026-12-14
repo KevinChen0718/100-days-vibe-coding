@@ -97,3 +97,61 @@ test('validMonth: 這個月到 18 個月內', () => {
   assert.ok(!validMonth('2028-07', NOW));
   assert.ok(!validMonth('2026-11', NOW));
 });
+
+/* ---------- 我的航線 ---------- */
+import { addRoute, summarizeDays, recordCheck, lowestSeen, MAX_ROUTES } from '../public/routes.js';
+import { handleCalendar } from '../src/worker.js';
+
+const R = { origin: 'TPE', destination: 'TYO', month: '2027-01', minDays: 3, maxDays: 7 };
+
+test('routes: 加入、擋重複、擋超過上限', () => {
+  let list = addRoute([], R);
+  assert.equal(list.length, 1);
+  assert.throws(() => addRoute(list, R), /已經在追蹤/);
+  assert.throws(() => addRoute([], { ...R, destination: 'TPE' }), /不能一樣/);
+  for (let i = 0; i < MAX_ROUTES - 1; i++) list = addRoute(list, { ...R, minDays: 3 + i + 1, maxDays: 30 });
+  assert.throws(() => addRoute(list, { ...R, destination: 'OSA' }), /最多追蹤/);
+});
+
+test('routes: 每天留最便宜、只算該月、直飛篩選', () => {
+  const rows = [
+    { departure_at: '2027-01-10T08:00:00+08:00', return_at: '2027-01-14', price: 9000, transfers: 0 },
+    { departure_at: '2027-01-10T20:00:00+08:00', return_at: '2027-01-15', price: 8000, transfers: 1 },
+    { departure_at: '2027-01-12T08:00:00+08:00', return_at: '2027-01-16', price: 8500, transfers: 0 },
+    { departure_at: '2027-02-01T08:00:00+08:00', return_at: '2027-02-05', price: 100, transfers: 0 },
+  ];
+  const [route] = addRoute([], R);
+  const days = summarizeDays(rows, route, NOW.getTime());
+  assert.deepEqual(days.map((d) => [d.day, d.price]), [['2027-01-10', 8000], ['2027-01-12', 8500]]);
+  const direct = summarizeDays(rows, { ...route, direct: true }, NOW.getTime());
+  assert.deepEqual(direct.map((d) => d.price), [9000, 8500]);
+});
+
+test('routes: 記錄漲跌與目標價', () => {
+  let [route] = addRoute([], { ...R, target: 8200 });
+  route = recordCheck(route, [{ day: '2027-01-10', price: 9000 }], '2026-12-14T00:00:00Z');
+  assert.equal(route.change, null);
+  assert.equal(route.hitTarget, false);
+  route = recordCheck(route, [{ day: '2027-01-11', price: 8100 }], '2026-12-15T00:00:00Z');
+  assert.equal(route.change, -900);
+  assert.equal(route.hitTarget, true);
+  assert.equal(lowestSeen(route), 8100);
+});
+
+test('worker /api/calendar: 參數白名單、物件轉陣列', async () => {
+  const up = fakeUpstream(200, { success: true, data: { '2027-01-10': { departure_at: '2027-01-10', price: 8000, link: 'x' } } });
+  const res = await handleCalendar(req('origin=TPE&destination=TYO&month=2027-01&minDays=3&maxDays=7', { 'X-TP-Token': TOKEN }), up.impl, NOW);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.data.length, 1);
+  assert.equal(body.data[0].link, undefined);
+  const u = new URL(up.calls[0].url);
+  assert.equal(u.pathname, '/aviasales/v3/grouped_prices');
+  assert.equal(u.searchParams.get('group_by'), 'departure_at');
+  assert.ok(!up.calls[0].url.includes(TOKEN));
+  const bad = await handleCalendar(req('origin=TPE&destination=TPE&month=2027-01&minDays=3&maxDays=7', { 'X-TP-Token': TOKEN }), up.impl, NOW);
+  assert.equal(bad.status, 400);
+  const bad2 = await handleCalendar(req('origin=TPE&destination=TYO&month=2027-01&minDays=9&maxDays=3', { 'X-TP-Token': TOKEN }), up.impl, NOW);
+  assert.equal(bad2.status, 400);
+  assert.equal(up.calls.length, 1);
+});
